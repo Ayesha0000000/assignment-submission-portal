@@ -89,7 +89,7 @@
     }
 
     // FIX: Reject empty and spaces-only registration numbers.
-    if (isBlank(values.registrationNumber)) {
+    if (values.registrationNumber === undefined) {
       errors.registrationNumber = MESSAGES.registrationRequired;
     }
 
