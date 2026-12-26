@@ -1,0 +1,10 @@
+node_modules
+.git
+.github
+docs
+screenshots
+data
+test-results
+receiver-output
+junit-*.xml
+.env*

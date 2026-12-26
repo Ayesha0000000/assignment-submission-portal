@@ -19,7 +19,9 @@
     "test:receiver": "python -m unittest discover -s tests -p \"test_*.py\" -v",
     "defect:on": "node scripts/demo-defect.js on",
     "defect:off": "node scripts/demo-defect.js off",
-    "defect:status": "node scripts/demo-defect.js status"
+    "defect:status": "node scripts/demo-defect.js status",
+    "start": "node server.js",
+    "test:ci": "node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=/tmp/junit.xml tests/*.test.js"
   },
   "dependencies": {
     "nodemailer": "^6.10.1"

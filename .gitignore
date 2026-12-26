@@ -21,3 +21,7 @@ Thumbs.db
 *.log
 __pycache__/
 *.pyc
+
+# Container data and Jenkins reports
+data/
+junit-*.xml

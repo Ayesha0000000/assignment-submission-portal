@@ -1,0 +1,29 @@
+name: portal
+
+services:
+  portal:
+    build: .
+    image: ${PORTAL_IMAGE:-submission-portal:local}
+    environment:
+      PORT: 3000
+      DATA_DIR: /data
+    ports:
+      - "3000:3000"
+    volumes:
+      - portal-data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  test:
+    image: ${PORTAL_IMAGE:-submission-portal:local}
+    pull_policy: never
+    command: npm run test:ci
+    profiles: [test]
+
+volumes:
+  portal-data:
+    name: portal-data

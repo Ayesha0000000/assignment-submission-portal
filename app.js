@@ -261,6 +261,21 @@ if (typeof document !== 'undefined') {
 
     var store = Core.createSubmissionStore(storage);
 
+    // When the page is served by server.js, save on the server instead of the browser.
+    function api(method, body) {
+      return fetch('api/submissions', {
+        method: method,
+        headers: { 'Content-Type': 'application/json' },
+        body: body ? JSON.stringify(body) : undefined,
+      }).then(function (r) { return r.json(); });
+    }
+
+    var serverStore = {
+      list: function () { return api('GET'); },
+      add: function (input) { return api('POST', input); },
+      clear: function () { return api('DELETE'); },
+    };
+
     var $ = function (id) {
       return document.getElementById(id);
     };
@@ -344,9 +359,16 @@ if (typeof document !== 'undefined') {
       return td;
     }
 
-    function render() {
-      var list = store.list();
-      var stats = store.stats();
+    async function render() {
+      var list = await store.list();
+      var students = new Set(list.map(function (s) {
+        return s.registrationNumber.toLowerCase();
+      }));
+      var stats = {
+        total: list.length,
+        students: students.size,
+        latest: list.length ? list[0].submittedAt : null,
+      };
 
       $('stat-total').textContent = stats.total;
       $('stat-students').textContent = stats.students;
@@ -392,7 +414,7 @@ if (typeof document !== 'undefined') {
       clearBtn.disabled = !has;
     }
 
-    form.addEventListener('submit', function (event) {
+    form.addEventListener('submit', async function (event) {
       event.preventDefault();
 
       clearErrors();
@@ -403,7 +425,13 @@ if (typeof document !== 'undefined') {
         input[name] = $(name).value;
       });
 
-      var result = store.add(input);
+      var result;
+      try {
+        result = await store.add(input);
+      } catch (e) {
+        setStatus('error', 'Could not reach the server. Please try again.');
+        return;
+      }
 
       if (!result.ok) {
         showErrors(result.errors);
@@ -435,13 +463,12 @@ if (typeof document !== 'undefined') {
       if (typeof dialog.showModal === 'function') {
         dialog.showModal();
       } else if (window.confirm('Delete all saved submissions?')) {
-        store.clear();
-        render();
+        Promise.resolve(store.clear()).then(render);
       }
     });
 
-    $('confirm-yes').addEventListener('click', function () {
-      store.clear();
+    $('confirm-yes').addEventListener('click', async function () {
+      await store.clear();
       dialog.close();
 
       setStatus('success', 'All submissions were deleted.');
@@ -471,6 +498,14 @@ if (typeof document !== 'undefined') {
       }
     });
 
-    render();
+    fetch('health')
+      .then(function (r) {
+        if (!r.ok) return;
+        store = serverStore;
+        var note = $('storage-note');
+        if (note) note.textContent = 'Submissions are saved on the portal server.';
+      })
+      .catch(function () {})
+      .then(render);
   })();
 }

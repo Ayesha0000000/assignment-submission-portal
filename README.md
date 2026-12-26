@@ -345,3 +345,25 @@ Checked on a Linux test machine (Node 22, Python 3.12) while building this:
 * `.env`, `test-results/` and `receiver-output/` are in `.gitignore`.
 * The receiver listens only on `127.0.0.1`, checks the token in constant time, limits body size, and validates the JSON before saving.
 * If you ever paste a secret in a public place by mistake, change it straight away.
+
+---
+
+## Lab Final: Docker, Compose and Jenkins
+
+### Dockerfile method
+```powershell
+docker build -t submission-portal:local .
+docker run -d --name portal-run -p 3000:3000 -v portal-data:/data submission-portal:local
+docker rm -f portal-run        # data stays in the portal-data volume
+docker run --rm submission-portal:local npm run test:ci
+```
+
+### Compose method
+```powershell
+docker compose up -d --build
+docker compose down            # keeps the volume
+docker compose run --rm test
+docker compose down -v         # WARNING: deletes the saved submissions
+```
+
+The portal runs at http://localhost:3000. The pipeline is defined in `Jenkinsfile`.
