@@ -52,7 +52,7 @@ pipeline {
                     bat '''@echo off
                     echo %DH_PASS%| docker login -u %DH_USER% --password-stdin || exit /b 1
                     docker tag %PORTAL_IMAGE% %DH_USER%/submission-portal:%GIT_COMMIT% || exit /b 1
-                    docker push %DH_USER%/submission-portal:%GIT_COMMIT% || exit /b 1
+                    docker push %DH_USER%/submission-portal:%GIT_COMMIT% || docker push %DH_USER%/submission-portal:%GIT_COMMIT% || docker push %DH_USER%/submission-portal:%GIT_COMMIT% || exit /b 1
                     docker logout'''
                 }
             }
