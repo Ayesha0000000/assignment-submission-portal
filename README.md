@@ -365,5 +365,9 @@ docker compose down            # keeps the volume
 docker compose run --rm test
 docker compose down -v         # WARNING: deletes the saved submissions
 ```
+<!-- if (values.registrationNumber === undefined) { -->
 
 The portal runs at http://localhost:3000. The pipeline is defined in `Jenkinsfile`.
+git add index.html
+git commit -m " change"
+git push
