@@ -25,12 +25,12 @@
   var MESSAGES = {
     nameRequired: 'Student name is required.',
     registrationRequired: 'Registration number is required.',
-    // registrationFormat:
-    //   'Registration number can only contain letters, numbers, hyphens and slashes (for example FA23-BSE-032).',
-    // titleRequired: 'Assignment title is required.',
-    // urlRequired: 'Submission URL is required.',
-    // urlInvalid:
-    //   'Enter a valid link that starts with http:// or https:// (for example https://github.com/user/repo).',
+    registrationFormat:
+      'Registration number can only contain letters, numbers, hyphens and slashes (for example FA23-BSE-032).',
+    titleRequired: 'Assignment title is required.',
+    urlRequired: 'Submission URL is required.',
+    urlInvalid:
+      'Enter a valid link that starts with http:// or https:// (for example https://github.com/user/repo).',
   };
 
   var REGISTRATION_PATTERN = /^[A-Za-z0-9][A-Za-z0-9\-\/]{2,29}$/;
